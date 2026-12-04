@@ -30,8 +30,7 @@ if number2 == 0:
     print("Division: Cannot divide by zero")
 else:
     division = number1 / number2
-
-print("Division: ", division)
+    print("Division: ", division)
 
 
 

@@ -58,18 +58,22 @@ while True:
                 break
 
         while True:
-            marks = int(input("Enter marks (0-100): "))
+            try:
+                marks = int(input("Enter marks (0-100): "))
 
-            if marks > 100 or marks < 0:
-                print("Invalid marks. Please enter a value between 0 and 100.")
-            else:
-                break
+                if 0 <= marks <= 100:
+                    break
+
+                print("Invalid marks. Please enter a number between 0 and 100.")
+
+            except ValueError:
+                print("Invalid input. Please enter a number.")
 
         student_record[name] = marks
 
     elif option == 2:
 
-        name = input("Enter student name to search: ")
+        name = input("Enter student name to search: ").strip()
 
         if name in student_record:
             print(f"{name} : {student_record[name]}")
@@ -106,14 +110,8 @@ while True:
 
         if len(student_record) != 0:
 
-            highest = 0
-            highest_name = ""
-
-            for name, marks in student_record.items():
-
-                if marks > highest:
-                    highest = marks
-                    highest_name = name
+            highest_name = max(student_record, key=student_record.get)
+            highest = student_record[highest_name]
 
             print("Highest scorer:", highest_name, "with marks:", highest)
 

@@ -34,7 +34,7 @@ while True:
         print("3. Multiply")
         print("4. Divide")
         print("5. Exit")
-        choice = int(input("Enter choice: "))
+        choice = int(input("Enter choice an operation number: "))
 
         if choice == 5:
             print("Exiting the calculator")

@@ -13,7 +13,7 @@ Requirements:
 - Display employee details.
 Use separate functions where appropriate, and use positional and keyword arguments in your calls. '''
 
-def calculate_salary(basic_salary, bonus=5000, deductions=2000):
+def calculate_salary(basic_salary, bonus=5000, deductions=2000): # Default arguments
 
     final_salary = basic_salary + bonus - deductions
     return final_salary
@@ -49,7 +49,7 @@ else:
 
 display_employee_details(employee_name, basic_salary, bonus, deductions)  # Using positional arguments
 display_employee_details(employee_name, basic_salary)  # Using default bonus and deductions
-display_employee_details(employee_name, basic_salary, bonus=bonus, deductions=deductions)  # Using keyword arguments  
+display_employee_details(employee_name, basic_salary, deductions=deductions, bonus=bonus)  # Using keyword arguments  
 
     
 

@@ -59,9 +59,6 @@ Education: ₹80
 
 Important: Make sure the program handles an empty expense list and rejects negative expense amounts. '''
 
-# Personal Expense Tracker
-
-
 def add_expense(expenses, title, category, amount):
 
     expense = {
@@ -69,50 +66,39 @@ def add_expense(expenses, title, category, amount):
         "category": category,
         "amount": amount
     }
-
     expenses.append(expense)
-
     print("Expense added successfully!")
-
 
 def display_expenses(expenses):
 
     if not expenses:
         print("No expenses available.")
         return
-
     print("\n--- All Expenses ---")
 
     for i, expense in enumerate(expenses, start=1):
-
         print(f"\nExpense {i}")
         print("Title:", expense["title"])
         print("Category:", expense["category"])
         print("Amount: Rs.", f"{expense['amount']:.2f}")
 
-
 def calculate_total(expenses):
 
     total = 0
-
     for expense in expenses:
         total += expense["amount"]
-
     return total
-
 
 def calculate_category_totals(expenses):
 
     category_totals = {}
 
     for expense in expenses:
-
         category = expense["category"]
         amount = expense["amount"]
 
         if category in category_totals:
             category_totals[category] += amount
-
         else:
             category_totals[category] = amount
 
@@ -122,29 +108,24 @@ def calculate_category_totals(expenses):
 def search_by_category(expenses, category):
 
     found = False
-
     print(f"\n--- Expenses in {category} ---")
 
     for expense in expenses:
 
         if expense["category"].lower() == category.lower():
-
             print(
                 expense["title"],
                 "- Rs.",
                 f"{expense['amount']:.2f}"
             )
-
             found = True
 
     if not found:
         print("No expenses found in this category.")
 
-
 def get_amount():
 
     while True:
-
         try:
             amount = float(input("Enter expense amount: "))
 
@@ -156,11 +137,9 @@ def get_amount():
         except ValueError:
             print("Please enter a valid amount.")
 
-
 def main():
 
     expenses = []
-
     while True:
 
         print("\n===== PERSONAL EXPENSE TRACKER =====")
@@ -184,12 +163,7 @@ def main():
 
             amount = get_amount()
 
-            add_expense(
-                expenses,
-                title,
-                category,
-                amount
-            )
+            add_expense(expenses, title, category, amount)
 
         elif choice == "2":
 
@@ -213,17 +187,11 @@ def main():
 
                 for category, amount in totals.items():
 
-                    print(
-                        category,
-                        ": Rs.",
-                        f"{amount:.2f}"
-                    )
+                    print(category, ": Rs.", f"{amount:.2f}")
 
         elif choice == "5":
 
-            category = input(
-                "Enter category to search: "
-            ).strip()
+            category = input("Enter category to search: ").strip()
 
             if category:
                 search_by_category(expenses, category)
@@ -238,6 +206,5 @@ def main():
         else:
 
             print("Invalid choice. Please try again.")
-
 
 main()

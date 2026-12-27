@@ -351,6 +351,7 @@ try:
 
         print("\nUsing Keyword Arguments:")
         print("Final Salary: Rs.", keyword_salary)
+        print(salary_calculation(basic_salary))
 
 except ValueError:
     print("Invalid input! Please enter valid whole numbers.")
